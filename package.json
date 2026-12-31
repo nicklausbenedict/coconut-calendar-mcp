@@ -2,6 +2,7 @@
   "name": "coconut-calendar-mcp",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Stateless MCP server for Coconut Software Enterprise Scheduling",
   "type": "module",
   "imports": {

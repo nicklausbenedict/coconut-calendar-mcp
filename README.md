@@ -1,5 +1,7 @@
 # Coconut Calendar MCP
 
+This is an independent, unofficial integration. Coconut Software does not sponsor, endorse, or support this project. You need your own authorized API credentials and must follow the applicable [Coconut API terms](https://www.coconutsoftware.com/api-terms-of-use/).
+
 A local, stateless [MCP TypeScript SDK v2](https://github.com/modelcontextprotocol/typescript-sdk) server for Coconut Software Enterprise Scheduling. It supports stdio and Streamable HTTP with the same [146 individual tools](docs/tools.md) for Core, Nested and Admin Core resources. Operators choose which groups to expose. Startup, health checks, and MCP discovery make no calls to Coconut.
 
 ## Quick start
@@ -147,7 +149,13 @@ The contract suite uses mocked Coconut responses. Verify tenant-specific behavio
 
 Tests use mocked Coconut responses, a local ephemeral HTTP port, and a child process for stdio. They need no live credentials. Jest runs compiled ESM using Node's experimental VM modules flag, so an experimental warning is expected. The npm overrides keep Jest's transitive `glob` and `minimatch` dependencies on patched releases.
 
-## Extending the catalog
+## License and contributions
+
+The [MIT License](LICENSE) covers this project's code. It grants no rights to Coconut's API, trademarks, or customer data.
+
+This project is [closed to public contributions](CONTRIBUTING.md). Please follow the [security policy](SECURITY.md) to report vulnerabilities privately or review precautions for connecting an AI client to a live tenant.
+
+## Extending the catalog for maintainers and forks
 
 1. Define Zod fields in `src/schemas/` and the resource contract in `src/coconut/resources/catalog.ts`. The resource layer maps filters, payloads, pagination, and validated summaries independently of MCP.
 2. Reuse the CRUD and relationship factories or add a specialized definition to `src/tools/registry.ts`. Give each operation a unique name, group, explicit access class, description, and endpoint. The registry selects tools at startup and rechecks permissions at invocation.
